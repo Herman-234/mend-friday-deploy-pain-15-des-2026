@@ -20,15 +20,20 @@ def output_dir() -> Path:
         return Path("/output")
     return Path("./output")
 
+def validate(line: str) -> str:
+    """Return the line unchanged if it passes the 140-character gate."""
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
+    assert 1 <= len(line) <= 140, f"entry is {len(line)} chars, gate is 1-140"
+    assert line.strip(), "entry must not be only white space"
+    return line
+
 def main() -> None:
-    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
-    assert 1 <= len(LINE) <= 140, f"entry is {len(LINE)} chars, gate is 1-140"
-    assert LINE.strip(), "entry must not be only white space"
+    line = validate(LINE)
     out = output_dir()
     out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(f"wrote {out / 'entry.txt'} ({len(LINE)} chars)")
-    print(LINE)
+    (out / "entry.txt").write_text(line + "\n", encoding="utf-8")
+    print(f"wrote {out / 'entry.txt'} ({len(line)} chars)")
+    print(line)
 
 if __name__ == "__main__":
     main()
